@@ -1,11 +1,7 @@
 function App() {
   return (
     <>
-      <input
-        placeholder="@yourusername"
-        type="text"
-        className="primary-input"
-      />
+      <button className="btn btn--primary">Generate My Ticket</button>
     </>
   );
 }

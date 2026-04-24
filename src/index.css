@@ -51,6 +51,8 @@
   --fw-medium: 500;
   --fw-bold: 700;
   --fw-extra-bold: 800;
+
+  --border-radius: .75rem;
 }
 
 *,
@@ -77,7 +79,7 @@ body {
   background-color: var(--clr-neutral-400);
   border: 1px solid var(--clr-neutral-300);
   padding: 1rem 1.125rem;
-  border-radius: .75rem;
+  border-radius: var(--border-radius);
   outline: 0;
   cursor: pointer;
 }
@@ -86,10 +88,30 @@ body {
   background-color: var(--clr-neutral-500);
 }
 
-.primary-input:focus-visible {
+.primary-input:focus-visible,
+.btn:focus-visible {
   outline: 2px solid var(--clr-neutral-300);
   outline-offset: 2px;
 }
 
+/* BUTONS */
+.btn {
+  padding: .75rem;
+  border: 0;
+  outline: 0;
+  border-radius: var(--border-radius);
+  font-weight: var(--fw-extra-bold);
+  cursor: pointer;
+}
+
+.btn--primary {
+  background-color: var(--clr-orange-500);
+  transition: background-color 150ms, box-shadow 150ms;
+}
+
+.btn--primary:hover {
+  background-color: var(--clr-orange-700);
+  box-shadow: 0 .125rem 0 0 var(--clr-orange-500);
+}
 
 
