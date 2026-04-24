@@ -35,7 +35,7 @@
 :root {
   --clr-neutral-0: hsl(0, 0%, 100%);
   --clr-neutral-300: hsl(252, 6%, 83%);
-  --clr-neutral-400: hsla(245, 15%, 58%, .25);
+  --clr-neutral-400: hsla(245, 15%, 58%, .125);
   --clr-neutral-450: hsla(245, 15%, 58%, .5);
   --clr-neutral-500: hsl(245, 15%, 58%);
   --clr-neutral-700: hsl(245, 19%, 35%);
@@ -74,9 +74,16 @@
 body {
   font-family: var(--ff-primary);
   font-size: 1.25rem;
-  padding: 1rem;
-  background-color: #09022b;
   color: var(--clr-neutral-0);
+}
+
+h1 {
+  font-size: 1.75rem;
+  font-size: clamp(1.75rem, 1.103448275862069rem + 2.7586206896551726vw, 3rem);
+  font-weight: var(--fw-bold);
+  max-width: 27ch;
+  margin: 0 auto;
+  text-align: center;
 }
 
 img, svg {
@@ -157,6 +164,13 @@ img, svg {
 }
 
 /* FORM */
+.registration-form {
+  display: grid;
+  gap: 1.5rem;
+  max-width: 450px;
+  margin: 0 auto;
+}
+
 .form-group {
   /* outline: 2px solid lightpink; */
   margin-top: .5rem;
@@ -233,6 +247,55 @@ img, svg {
 
 .info-text::before {
   background: url(/src/assets/images/icon-info.svg) no-repeat center/contain;
+}
+
+/* PAGE */
+.app {
+  padding: 0 1rem 8rem;
+  background-image: url(./assets/images/pattern-squiggly-line-bottom-mobile-tablet.svg), 
+    url(/src/assets/images/pattern-lines.svg), 
+    url(./assets/images/pattern-squiggly-line-top.svg), 
+    url(./assets/images/background-mobile.png);
+  background-repeat: no-repeat, repeat, no-repeat, no-repeat;
+  background-size: contain, auto, 150px, cover;
+  background-position: left -1rem bottom, center top, right top, center;
+}
+
+@media (min-width: 600px) {
+  .app {
+    background-image: url(./assets/images/pattern-squiggly-line-bottom-desktop.svg), 
+    url(/src/assets/images/pattern-lines.svg), 
+    url(./assets/images/pattern-squiggly-line-top.svg), 
+    url(./assets/images/background-tablet.png);
+
+    background-size: contain, auto, auto, cover;
+  }
+}
+
+@media (min-width: 1040px) {
+  .app {
+    background-image: url(./assets/images/pattern-squiggly-line-bottom-desktop.svg), 
+    url(/src/assets/images/pattern-lines.svg), 
+    url(./assets/images/pattern-squiggly-line-top.svg), 
+    url(./assets/images/background-desktop.png);
+  background-size: 1040px, auto, auto, cover;
+  background-position: left -10rem bottom, center top, right top, center;
+  }
+}
+
+.header {
+  padding: 2rem;
+}
+
+.header__logo {
+  margin: 0 auto;
+  max-width: 11.25rem;
+}
+
+.intro {
+  text-align: center;
+  color: var(--clr-neutral-500);
+  margin: 1rem auto 2rem;
 }
 
 
