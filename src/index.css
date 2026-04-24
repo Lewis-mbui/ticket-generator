@@ -1,0 +1,93 @@
+/* FONTS */
+@font-face {
+  font-family: 'Inconsolata';
+  src: url('/src/assets/fonts/Inconsolata-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Inconsolata';
+  src: url('/src/assets/fonts/Inconsolata-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Inconsolata';
+  src: url('/src/assets/fonts/Inconsolata-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Inconsolata';
+  src: url('/src/assets/fonts/Inconsolata-ExtraBold.ttf') format('truetype');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* CUSTOM PROPERTIES */
+:root {
+  --clr-neutral-0: hsl(0, 0%, 100%);
+  --clr-neutral-300: hsl(252, 6%, 83%);
+  --clr-neutral-400: hsla(245, 15%, 58%, .25);
+  --clr-neutral-500: hsl(245, 15%, 58%);
+  --clr-neutral-700: hsl(245, 19%, 35%);
+  --clr-neutral-900: hsl(248, 70%, 10%);
+
+  --clr-orange-500: hsl(7, 88%, 67%);
+  --clr-orange-700: hsl(7, 71%, 60%);
+
+  --clr-gradient: linear-gradient(hsl(7, 86%, 67%), hsl(0, 0%, 100%));
+
+  --ff-primary: 'Inconsolata', monospace;
+
+  --fw-normal: 400;
+  --fw-medium: 500;
+  --fw-bold: 700;
+  --fw-extra-bold: 800;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+}
+
+body {
+  font-family: var(--ff-primary);
+  font-size: 1.25rem;
+  padding: 1rem;
+  background-color: #09022b;
+}
+
+/* INPUTS */
+.primary-input {
+  color: var(--clr-neutral-0);
+  background-color: var(--clr-neutral-400);
+  border: 1px solid var(--clr-neutral-300);
+  padding: 1rem 1.125rem;
+  border-radius: .75rem;
+  outline: 0;
+  cursor: pointer;
+}
+
+.primary-input:hover {
+  background-color: var(--clr-neutral-500);
+}
+
+.primary-input:focus-visible {
+  outline: 2px solid var(--clr-neutral-300);
+  outline-offset: 2px;
+}
+
+
+

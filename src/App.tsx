@@ -1,5 +1,9 @@
 function App() {
-  return <></>;
+  return (
+    <>
+      <input type="text" className="primary-input" />
+    </>
+  );
 }
 
 export default App;
