@@ -1,7 +1,11 @@
 function App() {
   return (
     <>
-      <input type="text" className="primary-input" />
+      <input
+        placeholder="@yourusername"
+        type="text"
+        className="primary-input"
+      />
     </>
   );
 }
