@@ -187,12 +187,10 @@ img, svg {
   border-radius: .75rem;
   overflow: hidden;
   margin-bottom: .75rem;
-}
-
-.image-container.upload {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  background-image: url(./assets/images/icon-upload.svg);
+  background-size: 2rem;
+  background-repeat: no-repeat;
+  background-position: center;
 }
 
 .avatar-action {

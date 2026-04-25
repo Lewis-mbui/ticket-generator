@@ -1,38 +1,50 @@
 import avatarImage from "../assets/images/image-avatar.jpg";
 import uploadIcon from "../assets/images/icon-upload.svg";
+import { useRef } from "react";
 
 const AvatarField = () => {
   const hasPreview = false;
   const hasError = false;
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const handleClick = () => {
+    console.log("file input clicked");
+    if (fileInputRef.current) {
+      console.log("file-input found");
+      const fileInput = fileInputRef.current;
+      fileInput.click();
+    }
+  };
 
   return (
-    <div className="form-group">
+    <div onClick={handleClick} className="form-group">
       <label htmlFor="" className="form-label">
         Upload Avatar
       </label>
       <div className="drop-area" tabIndex={0}>
-        <input type="file" id="avatar" className="visually-hidden" hidden />
-
+        <input
+          ref={fileInputRef}
+          type="file"
+          id="avatar"
+          className="visually-hidden"
+          hidden
+        />
+        <div className="image-container">
+          {/* <img src={avatarImage} alt="" /> */}
+        </div>
         {!hasPreview && (
-          <div className="drop-area__prompt">
-            <div className="image-container upload">
-              <img src={uploadIcon} alt="" />
-            </div>
-            <p className="drop-area__text">Drag and drop or click to upload</p>
-          </div>
+          <p className="drop-area__text">Drag and drop or click to upload</p>
+        )}
+
+        {hasPreview && (
+          <button className="avatar-action" type="button">
+            Remove image
+          </button>
         )}
         {hasPreview && (
-          <div className="drop-area__preview">
-            <div className="image-container">
-              <img src={avatarImage} alt="" />
-            </div>
-            <button className="avatar-action" type="button">
-              Remove image
-            </button>
-            <button className="avatar-action" type="button">
-              Change image
-            </button>
-          </div>
+          <button className="avatar-action" type="button">
+            Change image
+          </button>
         )}
       </div>
       <p className="info-text">
