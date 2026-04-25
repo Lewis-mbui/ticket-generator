@@ -32,7 +32,7 @@ const TicketPreview = ({ values }: Props) => {
         </div>
         <div className="ticket__holder">
           <img src={avatarUrl} alt="" />
-          <p className="ticket__name">Jonathan Kristof</p>
+          <p className="ticket__name">{fullName}</p>
           <div className="ticket__socials">
             <img className="ticket__icon" src={githubIcon} alt="" />
             <p className="ticket__username">{userName}</p>
