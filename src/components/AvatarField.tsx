@@ -8,6 +8,7 @@ const AvatarField = () => {
   const hasError = false;
   const fileInputRef = useRef<HTMLInputElement>(null);
   const imageContainerRef = useRef<HTMLDivElement>(null);
+  const dropAreaRef = useRef<HTMLDivElement>(null);
 
   const validateFile = (file: File) => {
     const { type, size } = file;
@@ -54,12 +55,40 @@ const AvatarField = () => {
     if (fileInputRef.current) fileInputRef.current.click();
   };
 
+  const handleDrag = (e: React.DragEvent<HTMLDivElement>) => {
+    e.preventDefault();
+    dropAreaRef.current?.classList.add("drag-over");
+  };
+
+  const handleDragLeave = (e: React.DragEvent<HTMLDivElement>) => {
+    e.preventDefault();
+    dropAreaRef.current?.classList.remove("drag-over");
+  };
+
+  const handleDrop = (e: React.DragEvent<HTMLDivElement>) => {
+    e.preventDefault();
+    dropAreaRef.current?.classList.remove("drag-over");
+
+    const files = [...e.dataTransfer.files];
+    if (files.length) validateFile(files[0]);
+    else return;
+  };
+
   return (
-    <div onClick={handleClick} className="form-group">
+    <div className="form-group">
       <label htmlFor="" className="form-label">
         Upload Avatar
       </label>
-      <div className="drop-area" tabIndex={0}>
+      <div
+        ref={dropAreaRef}
+        onDragOver={handleDrag}
+        onDragEnter={handleDrag}
+        onDragLeave={handleDragLeave}
+        onDrop={handleDrop}
+        onClick={handleClick}
+        className="drop-area"
+        tabIndex={0}
+      >
         <input
           ref={fileInputRef}
           type="file"

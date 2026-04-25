@@ -132,7 +132,8 @@ img, svg {
 }
 
 .primary-input:hover,
-.drop-area:hover {
+.drop-area:hover,
+.drop-area.drag-over {
   background-color: var(--bg-inputs-hovered);
 }
 
