@@ -13,6 +13,7 @@ interface Props {
   values: FormData;
   touchedFields: Touched;
   onBlur: (id: string) => void;
+  onSubmit: (e: React.SubmitEvent<HTMLFormElement>) => void;
 }
 
 const FormDisplay = ({
@@ -25,6 +26,7 @@ const FormDisplay = ({
   onChange,
   touchedFields,
   onBlur,
+  onSubmit,
 }: Props) => {
   return (
     <main>
@@ -33,7 +35,7 @@ const FormDisplay = ({
         Secure your spot at next year's biggest coding conference.
       </p>
       <form
-        onSubmit={(e) => e.preventDefault()}
+        onSubmit={onSubmit}
         noValidate
         autoComplete="off"
         className="registration-form"

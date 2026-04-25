@@ -20,7 +20,6 @@ export interface Touched {
 export type FormError = Partial<FormData>;
 
 function App() {
-  const isSubmitted = false;
   const [values, setValues] = useState<FormData>({
     avatar: "",
     fullName: "",
@@ -29,6 +28,7 @@ function App() {
   } as FormData);
   const [error, setError] = useState<FormError>({});
   const [touched, setTouched] = useState<Touched>({} as Touched);
+  const [isSubmitted, setIsSubmitted] = useState(false);
 
   const validate = (values: FormData) => {
     const err: FormError = {};
@@ -57,7 +57,7 @@ function App() {
       err.userName = "Please enter your user name";
     } else if (!userRegex.test(userName)) {
       err.userName =
-        "User name should start with @ followed by 3-12 alphanueric chars";
+        "User name should start with @ followed by 3-12 alphanumeric chars";
     }
 
     return err;
@@ -79,6 +79,23 @@ function App() {
     setError(err);
   };
 
+  const handleSubmit = (e: React.SubmitEvent<HTMLFormElement>) => {
+    e.preventDefault();
+
+    const err = validate(values);
+    const allValid = Object.values(err).every((val) => !val);
+    console.log("all fields valid: ", allValid);
+
+    const t: Touched = {} as Touched;
+    Object.keys(values).forEach((key) => (t[key as keyof Touched] = true));
+
+    if (allValid) setIsSubmitted(true);
+    else {
+      setError(err);
+      setTouched(t);
+    }
+  };
+
   console.log("values: ", values);
   console.log("error: ", error);
   console.log("touchedvals: ", touched);
@@ -93,6 +110,7 @@ function App() {
 
       {!isSubmitted && (
         <FormDisplay
+          onSubmit={handleSubmit}
           onUploadSuccess={(fileUrl) => {
             setValues({ ...values, avatar: fileUrl });
             setError({ ...error, avatar: "" });
