@@ -1,6 +1,6 @@
-import uploadIcon from ".././assets/images/icon-upload.svg";
-import avatarImage from ".././assets/images/image-avatar.jpg";
+import fields from "../data/fields";
 import AvatarField from "./AvatarField";
+import TextField from "./TextField";
 
 const FormDisplay = () => {
   return (
@@ -17,23 +17,15 @@ const FormDisplay = () => {
       >
         <AvatarField />
 
-        <div className="form-group">
-          <label htmlFor="fullName">Full Name</label>
-          <input type="text" id="fullName" className="primary-input" />
-          <p className="error-text">Please enter your name</p>
-        </div>
-
-        <div className="form-group">
-          <label htmlFor="email">Email Address</label>
-          <input type="email" id="email" className="primary-input" />
-          <p className="error-text">Please enter your name</p>
-        </div>
-
-        <div className="form-group">
-          <label htmlFor="username">GitHub Username</label>
-          <input type="text" id="username" className="primary-input" />
-          <p className="error-text">Please enter your name</p>
-        </div>
+        {fields.map((field) => (
+          <TextField
+            key={field.id}
+            id={field.id}
+            type={field.type}
+            label={field.label}
+            placeholder={field.placeholder}
+          />
+        ))}
         <button className="btn btn--primary">Generate My Ticket</button>
       </form>
     </main>
