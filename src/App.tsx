@@ -4,8 +4,12 @@ import headerLogo from "./assets/images/logo-full.svg";
 import ticketImage from "./assets/images/pattern-ticket.svg";
 import logoMark from "./assets/images/logo-mark.svg";
 import githubIcon from "./assets/images/icon-github.svg";
+import FormDisplay from "./components/FormDisplay";
+import TicketPreview from "./components/TicketPreview";
 
 function App() {
+  const isSubmitted = false;
+
   return (
     <div className="app">
       <div className="header">
@@ -13,6 +17,9 @@ function App() {
           <img className="header__logo" src={headerLogo} alt="" />
         </a>
       </div>
+
+      {!isSubmitted && <FormDisplay />}
+      {isSubmitted && <TicketPreview />}
       {/* <main>
         <h1 className="title">Your Journey to Coding Conf 2025 Starts Here!</h1>
         <p className="intro">
@@ -83,7 +90,7 @@ function App() {
           </div>
           <button className="btn btn--primary">Generate My Ticket</button>
         </form>
-      </main> */}
+      </main>
       <div className="ticket-preview">
         <h2 className="ticket__title">
           Congrats, <span className="text-grad">Jonatan</span>{" "}
@@ -112,7 +119,7 @@ function App() {
           </div>
           <p className="ticket__id">#01609</p>
         </div>
-      </div>
+      </div> */}
     </div>
   );
 }
