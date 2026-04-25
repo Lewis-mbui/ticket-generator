@@ -133,7 +133,7 @@ function App() {
           onBlur={handleBlur}
         />
       )}
-      {isSubmitted && <TicketPreview />}
+      {isSubmitted && <TicketPreview values={values} />}
     </div>
   );
 }
