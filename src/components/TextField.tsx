@@ -12,7 +12,9 @@ const TextField = ({ id, type, label, placeholder }: Props) => {
 
   return (
     <div className="form-group">
-      <label htmlFor={id}>{label}</label>
+      <label htmlFor={id} className="form-label">
+        {label}
+      </label>
       <input
         placeholder={placeholder}
         type={type}

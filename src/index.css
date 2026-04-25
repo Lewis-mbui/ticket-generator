@@ -178,6 +178,11 @@ img, svg {
   gap: .5rem;
 }
 
+.form-label {
+  justify-self: start;
+  /* background-color: red; */
+}
+
 .image-container {
   width: 3rem;
   aspect-ratio: 1 / 1;
@@ -191,6 +196,12 @@ img, svg {
   background-size: 2rem;
   background-repeat: no-repeat;
   background-position: center;
+}
+
+.image-container img {
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
 }
 
 .avatar-action {
