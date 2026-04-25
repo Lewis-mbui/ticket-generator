@@ -96,9 +96,9 @@ function App() {
     }
   };
 
-  console.log("values: ", values);
-  console.log("error: ", error);
-  console.log("touchedvals: ", touched);
+  // console.log("values: ", values);
+  // console.log("error: ", error);
+  // console.log("touchedvals: ", touched);
 
   return (
     <div className="app">
@@ -111,6 +111,12 @@ function App() {
       {!isSubmitted && (
         <FormDisplay
           onSubmit={handleSubmit}
+          onChange={handleChange}
+          onBlur={handleBlur}
+          avatarUrl={values.avatar}
+          touchedFields={touched}
+          values={values}
+          errors={error}
           onUploadSuccess={(fileUrl) => {
             setValues({ ...values, avatar: fileUrl });
             setError({ ...error, avatar: "" });
@@ -118,8 +124,6 @@ function App() {
           onUploadError={(errMessage) =>
             setError({ ...error, avatar: errMessage })
           }
-          errors={error}
-          avatarUrl={values.avatar}
           onRemoveAvatar={() => {
             setValues({ ...values, avatar: "" });
             setError({
@@ -127,10 +131,6 @@ function App() {
               avatar: "Upload your photo (JPG or PNG, max size: 500KB)",
             });
           }}
-          values={values}
-          onChange={handleChange}
-          touchedFields={touched}
-          onBlur={handleBlur}
         />
       )}
       {isSubmitted && <TicketPreview values={values} />}

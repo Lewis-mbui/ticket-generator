@@ -7,10 +7,10 @@ interface Props {
   label: string;
   placeholder: string;
   values: FormData;
-  onChange: (value: string, id: string) => void;
-  onBlur: (id: string) => void;
   touchedFields: Touched;
   errors: FormError;
+  onChange: (value: string, id: string) => void;
+  onBlur: (id: string) => void;
 }
 
 const TextField = ({
@@ -19,10 +19,10 @@ const TextField = ({
   label,
   placeholder,
   values,
-  onChange,
   touchedFields,
-  onBlur,
   errors,
+  onChange,
+  onBlur,
 }: Props) => {
   const error = errors[id];
   const value = values[id];

@@ -2,35 +2,35 @@ import { useRef } from "react";
 import type { FormError, Touched } from "../App";
 
 interface Props {
-  onUploadError: (message: string) => void;
-  onUploadSuccess: (fileUrl: string) => void;
-  onRemoveAvatar: () => void;
   avatarUrl: string;
   errors: FormError;
   touchedFields: Touched;
+  onUploadError: (message: string) => void;
+  onUploadSuccess: (fileUrl: string) => void;
+  onRemoveAvatar: () => void;
   onBlur: (id: string) => void;
 }
 
 const AvatarField = ({
-  onUploadError,
-  onUploadSuccess,
   errors,
   avatarUrl,
-  onRemoveAvatar,
   touchedFields,
+  onUploadError,
+  onUploadSuccess,
+  onRemoveAvatar,
   onBlur,
 }: Props) => {
   const MAX_SIZE = 500 * 1024;
   const ALLOWED_TYPES = ["image/jpeg", "image/png", "image/jpg"];
 
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const imageContainerRef = useRef<HTMLDivElement>(null);
+  const dropAreaRef = useRef<HTMLDivElement>(null);
+
   const hasPreview = avatarUrl ? true : false;
   const error = errors.avatar;
   const id = "avatar";
   const isTouched = touchedFields.avatar;
-  // console.log("has avatar preview: ", hasPreview);
-  const fileInputRef = useRef<HTMLInputElement>(null);
-  const imageContainerRef = useRef<HTMLDivElement>(null);
-  const dropAreaRef = useRef<HTMLDivElement>(null);
 
   const validateFile = (file: File) => {
     const { type, size } = file;
