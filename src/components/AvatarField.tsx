@@ -1,11 +1,27 @@
-import { useRef, useState } from "react";
+import { useRef } from "react";
+import type { FormError } from "../App";
 
-const AvatarField = () => {
+interface Props {
+  onUploadError: (message: string) => void;
+  onUploadSuccess: (fileUrl: string) => void;
+  onRemoveAvatar: () => void;
+  avatarUrl: string;
+  errors: FormError;
+}
+
+const AvatarField = ({
+  onUploadError,
+  onUploadSuccess,
+  errors,
+  avatarUrl,
+  onRemoveAvatar,
+}: Props) => {
   const MAX_SIZE = 500 * 1024;
   const ALLOWED_TYPES = ["image/jpeg", "image/png", "image/jpg"];
 
-  const [hasPreview, setHasPreview] = useState(false);
-  const hasError = false;
+  const hasPreview = avatarUrl ? true : false;
+  const error = errors.avatar;
+  console.log("has avatar preview: ", hasPreview);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const imageContainerRef = useRef<HTMLDivElement>(null);
   const dropAreaRef = useRef<HTMLDivElement>(null);
@@ -15,12 +31,16 @@ const AvatarField = () => {
 
     if (!ALLOWED_TYPES.includes(type)) {
       console.log("wrong type", type);
+      hideImage();
+      onUploadError("Photo must be JPG or PNG format");
     } else if (size > MAX_SIZE) {
       console.log("too large");
+      hideImage();
+      onUploadError("File too large. Please upload a photo under 500KB");
     } else {
       const imageLink = URL.createObjectURL(file);
       showImage(imageLink);
-      setHasPreview(true);
+      onUploadSuccess(imageLink);
     }
   };
 
@@ -36,7 +56,7 @@ const AvatarField = () => {
   const hideImage = () => {
     if (imageContainerRef.current) {
       imageContainerRef.current.innerHTML = "";
-      setHasPreview(false);
+      onRemoveAvatar();
     } else return;
   };
 
@@ -121,14 +141,12 @@ const AvatarField = () => {
           </button>
         )}
       </div>
-      <p className="info-text">
-        Upload your photo (JPG or PNG, max size: 500KB).
-      </p>
-      {hasError && (
-        <p className="error-text">
-          File too large. Please upload a photo under 500KB.
+      {!error && (
+        <p className="info-text">
+          Upload your photo (JPG or PNG, max size: 500KB).
         </p>
       )}
+      {error && <p className="error-text">{error}</p>}
     </div>
   );
 };

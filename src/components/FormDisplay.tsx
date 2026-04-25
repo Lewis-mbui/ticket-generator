@@ -1,8 +1,23 @@
+import type { FormError } from "../App";
 import fields from "../data/fields";
 import AvatarField from "./AvatarField";
 import TextField from "./TextField";
 
-const FormDisplay = () => {
+interface Props {
+  onUploadError: (message: string) => void;
+  onUploadSuccess: (fileUrl: string) => void;
+  onRemoveAvatar: () => void;
+  avatarUrl: string;
+  errors: FormError;
+}
+
+const FormDisplay = ({
+  onUploadError,
+  onUploadSuccess,
+  errors,
+  avatarUrl,
+  onRemoveAvatar,
+}: Props) => {
   return (
     <main>
       <h1 className="title">Your Journey to Coding Conf 2025 Starts Here!</h1>
@@ -15,7 +30,13 @@ const FormDisplay = () => {
         autoComplete="off"
         className="registration-form"
       >
-        <AvatarField />
+        <AvatarField
+          avatarUrl={avatarUrl}
+          onRemoveAvatar={onRemoveAvatar}
+          onUploadError={onUploadError}
+          onUploadSuccess={onUploadSuccess}
+          errors={errors}
+        />
 
         {fields.map((field) => (
           <TextField
