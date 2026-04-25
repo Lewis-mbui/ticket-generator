@@ -50,6 +50,7 @@
 
   --bg-inputs: var(--clr-neutral-400);
   --bg-inputs-hovered: var(--clr-neutral-450);
+  --bg-app: hsl(258, 96%, 9%);
 
 
   --ff-primary: 'Inconsolata', monospace;
@@ -262,6 +263,7 @@ img, svg {
 /* PAGE */
 .app {
   padding: 0 1rem 8rem;
+  background-color: var(--bg-app);
   background-image: url(./assets/images/pattern-squiggly-line-bottom-mobile-tablet.svg), 
     url(/src/assets/images/pattern-lines.svg), 
     url(./assets/images/pattern-squiggly-line-top.svg), 
