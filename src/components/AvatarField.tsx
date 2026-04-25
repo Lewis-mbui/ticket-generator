@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import type { FormError } from "../App";
+import type { FormError, Touched } from "../App";
 
 interface Props {
   onUploadError: (message: string) => void;
@@ -7,6 +7,8 @@ interface Props {
   onRemoveAvatar: () => void;
   avatarUrl: string;
   errors: FormError;
+  touchedFields: Touched;
+  onBlur: (id: string) => void;
 }
 
 const AvatarField = ({
@@ -15,13 +17,17 @@ const AvatarField = ({
   errors,
   avatarUrl,
   onRemoveAvatar,
+  touchedFields,
+  onBlur,
 }: Props) => {
   const MAX_SIZE = 500 * 1024;
   const ALLOWED_TYPES = ["image/jpeg", "image/png", "image/jpg"];
 
   const hasPreview = avatarUrl ? true : false;
   const error = errors.avatar;
-  console.log("has avatar preview: ", hasPreview);
+  const id = "avatar";
+  const isTouched = touchedFields.avatar;
+  // console.log("has avatar preview: ", hasPreview);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const imageContainerRef = useRef<HTMLDivElement>(null);
   const dropAreaRef = useRef<HTMLDivElement>(null);
@@ -62,6 +68,7 @@ const AvatarField = ({
 
   const handleClick = () => {
     if (fileInputRef.current && !hasPreview) fileInputRef.current.click();
+    // onBlur(id);
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -87,6 +94,7 @@ const AvatarField = ({
 
   const handleDrop = (e: React.DragEvent<HTMLDivElement>) => {
     e.preventDefault();
+    onBlur(id);
     dropAreaRef.current?.classList.remove("drag-over");
 
     const files = [...e.dataTransfer.files];
@@ -107,6 +115,7 @@ const AvatarField = ({
         onDrop={handleDrop}
         onClick={handleClick}
         className="drop-area"
+        onBlur={() => onBlur(id)}
         tabIndex={0}
       >
         <input
@@ -146,7 +155,7 @@ const AvatarField = ({
           Upload your photo (JPG or PNG, max size: 500KB).
         </p>
       )}
-      {error && <p className="error-text">{error}</p>}
+      {error && isTouched && <p className="error-text">{error}</p>}
     </div>
   );
 };

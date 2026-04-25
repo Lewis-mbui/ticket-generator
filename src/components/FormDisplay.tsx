@@ -1,4 +1,4 @@
-import type { FormError } from "../App";
+import type { FormError, FormData, Touched } from "../App";
 import fields from "../data/fields";
 import AvatarField from "./AvatarField";
 import TextField from "./TextField";
@@ -7,8 +7,12 @@ interface Props {
   onUploadError: (message: string) => void;
   onUploadSuccess: (fileUrl: string) => void;
   onRemoveAvatar: () => void;
+  onChange: (value: string, id: string) => void;
   avatarUrl: string;
   errors: FormError;
+  values: FormData;
+  touchedFields: Touched;
+  onBlur: (id: string) => void;
 }
 
 const FormDisplay = ({
@@ -16,7 +20,11 @@ const FormDisplay = ({
   onUploadSuccess,
   errors,
   avatarUrl,
+  values,
   onRemoveAvatar,
+  onChange,
+  touchedFields,
+  onBlur,
 }: Props) => {
   return (
     <main>
@@ -31,20 +39,27 @@ const FormDisplay = ({
         className="registration-form"
       >
         <AvatarField
+          onBlur={onBlur}
           avatarUrl={avatarUrl}
           onRemoveAvatar={onRemoveAvatar}
           onUploadError={onUploadError}
           onUploadSuccess={onUploadSuccess}
           errors={errors}
+          touchedFields={touchedFields}
         />
 
         {fields.map((field) => (
           <TextField
+            values={values}
             key={field.id}
             id={field.id}
             type={field.type}
             label={field.label}
             placeholder={field.placeholder}
+            onChange={onChange}
+            onBlur={onBlur}
+            errors={errors}
+            touchedFields={touchedFields}
           />
         ))}
         <button className="btn btn--primary">Generate My Ticket</button>

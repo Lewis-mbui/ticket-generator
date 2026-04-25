@@ -3,11 +3,18 @@ import headerLogo from "./assets/images/logo-full.svg";
 import FormDisplay from "./components/FormDisplay";
 import TicketPreview from "./components/TicketPreview";
 
-interface FormData {
+export interface FormData {
   avatar: string;
   fullName: string;
   email: string;
-  username: string;
+  userName: string;
+}
+
+export interface Touched {
+  avatar: boolean | undefined;
+  fullName: boolean | undefined;
+  email: boolean | undefined;
+  userName: boolean | undefined;
 }
 
 export type FormError = Partial<FormData>;
@@ -18,9 +25,63 @@ function App() {
     avatar: "",
     fullName: "",
     email: "",
-    username: "",
+    userName: "",
   } as FormData);
   const [error, setError] = useState<FormError>({});
+  const [touched, setTouched] = useState<Touched>({} as Touched);
+
+  const validate = (values: FormData) => {
+    const err: FormError = {};
+    const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+    const userRegex = /^@[a-zA-Z0-9]{3,11}$/;
+
+    const { avatar, fullName, email, userName } = values;
+
+    if (!avatar.trim()) {
+      err.avatar = "Upload your photo (JPG or PNG, max size: 500KB)";
+    }
+
+    if (!fullName.trim()) {
+      err.fullName = "Please enter your full name";
+    } else if (fullName.length < 3) {
+      err.fullName = "Full name can't be less than 3 chars";
+    }
+
+    if (!email.trim()) {
+      err.email = "Please enter your email";
+    } else if (!emailRegex.test(email)) {
+      err.email = "Please enter a valid email";
+    }
+
+    if (!userName.trim()) {
+      err.userName = "Please enter your user name";
+    } else if (!userRegex.test(userName)) {
+      err.userName =
+        "User name should start with @ followed by 3-12 alphanueric chars";
+    }
+
+    return err;
+  };
+
+  const handleChange = (value: string, id: string) => {
+    const newVals = {
+      ...values,
+      [id]: value,
+    };
+    const err = validate(newVals);
+    setError(err);
+    setValues(newVals);
+  };
+
+  const handleBlur = (id: string) => {
+    const err = validate(values);
+    setTouched({ ...touched, [id]: true });
+    setError(err);
+  };
+
+  console.log("values: ", values);
+  console.log("error: ", error);
+  console.log("touchedvals: ", touched);
 
   return (
     <div className="app">
@@ -43,8 +104,15 @@ function App() {
           avatarUrl={values.avatar}
           onRemoveAvatar={() => {
             setValues({ ...values, avatar: "" });
-            setError({ ...error, avatar: "" });
+            setError({
+              ...error,
+              avatar: "Upload your photo (JPG or PNG, max size: 500KB)",
+            });
           }}
+          values={values}
+          onChange={handleChange}
+          touchedFields={touched}
+          onBlur={handleBlur}
         />
       )}
       {isSubmitted && <TicketPreview />}
